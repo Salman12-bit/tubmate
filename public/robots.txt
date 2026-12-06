@@ -4,6 +4,7 @@ Allow: /
 
 Disallow: /admin/
 Disallow: /checkout/
+Disallow: /dashboard
 Disallow: /api/
 Disallow: /_next/
 
