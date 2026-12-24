@@ -8,10 +8,10 @@ export const metadata = {
         title: "Buffstreamz.cyou Cricket Matches - Live & Upcoming",
         description:
             "Watch all Cricket matches live and upcoming on Buffstreamz. Stream games in HD with schedule updates and advanced filtering for your favorite teams.",
-        url: "https://buffstreamz.cyou/cricket",
+        url: "https://buffstreamz.pro/cricket",
         images: [
             {
-                url: "https://buffstreamz.cyou/images/Cricket.webp",
+                url: "https://buffstreamz.pro/images/Cricket.webp",
                 width: 1200,
                 height: 630,
                 alt: "Watch Cricket matches live and upcoming on Buffstreamz in HD",
@@ -19,7 +19,7 @@ export const metadata = {
         ],
     },
     alternates: {
-        canonical: "https://buffstreamz.cyou/cricket",
+        canonical: "https://buffstreamz.pro/cricket",
     },
 };
 
@@ -28,7 +28,7 @@ export default function Layout({ children }) {
         "@context": "https://schema.org",
         "@type": "CollectionPage",
         "name": "Cricket Live Streams on Buffstreamz",
-        "url": "https://buffstreamz.cyou/cricket",
+        "url": "https://buffstreamz.pro/cricket",
         "description":
             "Cricket streaming page showing live and upcoming matches on Buffstreamz.",
         "about": {
@@ -40,7 +40,7 @@ export default function Layout({ children }) {
             "name": "Buffstreamz",
             "logo": {
                 "@type": "ImageObject",
-                "url": "https://buffstreamz.cyou/images/Cricket.webp",
+                "url": "https://buffstreamz.pro/images/Cricket.webp",
                 "width": 500,
                 "height": 500
             }

@@ -24,7 +24,10 @@ export default function Footer() {
   return (
     <footer className="footer-container">
       <div className="footer-left">
-        <p>Copyright © Buffstreams.us All Rights Reserved.</p>
+        <p>
+          We do not host or transmit any audiovisual content. All third-party content belongs to its respective owners and providers.
+
+          © 2026 Buffstreamz. All rights reserved.</p>
       </div>
 
       <div className="footer-right">

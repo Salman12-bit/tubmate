@@ -28,7 +28,7 @@ export default function Basketballpage() {
   useEffect(() => {
     getData();
   }, []);
-  
+
   const handleDelete = async (id) => {
     if (session?.user?.role !== "admin") return;
     try {
@@ -38,21 +38,23 @@ export default function Basketballpage() {
       console.log(err);
     }
   };
+  const getLocalMatchTime = (startTime) => {
+    if (!startTime) return "";
 
-  const isLiveMatch = (matchDate, time) => {
-    const matchStart = new Date(`${matchDate} ${time}`);
+    return new Intl.DateTimeFormat("en-US", {
+      hour: "numeric",
+      minute: "2-digit",
+      hour12: true,
+    }).format(new Date(startTime));
+  };
+  const isLiveMatch = (startTime) => {
+    if (!startTime) return false;
+
+    const matchStart = new Date(startTime);
     const now = new Date();
-    const today = new Date();
-
-    const isToday =
-      matchStart.getFullYear() === today.getFullYear() &&
-      matchStart.getMonth() === today.getMonth() &&
-      matchStart.getDate() === today.getDate();
-
-    if (!isToday) return false;
 
     const endTime = new Date(
-      matchStart.getTime() + 3 * 60 * 60 * 1000
+      matchStart.getTime() + 4 * 60 * 60 * 1000
     );
 
     return now >= matchStart && now <= endTime;
@@ -157,7 +159,9 @@ export default function Basketballpage() {
                       </div>
                       <h4 className="match-title">{post.title}</h4>
                       <div className="match-info-row">
-                        <span className="left-time">{post.time}</span>
+                        <span className="left-time">
+                          {getLocalMatchTime(post.startTime)}
+                        </span>
                         <span className="right-league">{post.desc}</span>
                       </div>
                     </div>

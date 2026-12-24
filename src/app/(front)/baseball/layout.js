@@ -8,10 +8,10 @@ export const metadata = {
         title: "Buffstreamz.cyou Baseball Matches - Live & Upcoming",
         description:
             "Watch all Baseball matches live and upcoming on Buffstreamz. Stream games in HD with advanced filtering for your favorite teams.",
-        url: "https://buffstreamz.cyou/baseball",
+        url: "https://buffstreamz.pro/baseball",
         images: [
             {
-                url: "https://buffstreamz.cyou/images/Baseball.webp",
+                url: "https://buffstreamz.pro/images/Baseball.webp",
                 width: 1200,
                 height: 630,
                 alt: "Watch Baseball matches live on Buffstreamz in HD",
@@ -19,7 +19,7 @@ export const metadata = {
         ],
     },
     alternates: {
-        canonical: "https://buffstreamz.cyou/baseball",
+        canonical: "https://buffstreamz.pro/baseball",
     },
 };
 
@@ -28,7 +28,7 @@ export default function Layout({ children }) {
         "@context": "https://schema.org",
         "@type": "CollectionPage",
         "name": "Baseball Live Streams on Buffstreamz",
-        "url": "https://buffstreamz.cyou/baseball",
+        "url": "https://buffstreamz.pro/baseball",
         "description":
             "Baseball streaming page showing live and upcoming games on Buffstreamz.",
         "about": {
@@ -40,7 +40,7 @@ export default function Layout({ children }) {
             "name": "Buffstreamz",
             "logo": {
                 "@type": "ImageObject",
-                "url": "https://buffstreamz.cyou/images/Baseball.webp",
+                "url": "https://buffstreamz.pro/images/Baseball.webp",
                 "width": 500,
                 "height": 500
             }

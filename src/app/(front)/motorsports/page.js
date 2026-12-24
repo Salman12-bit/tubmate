@@ -39,17 +39,20 @@ export default function Motorpage() {
     }
   };
 
-  const isLiveMatch = (matchDate, time) => {
-    const matchStart = new Date(`${matchDate} ${time}`);
+  const getLocalMatchTime = (startTime) => {
+    if (!startTime) return "";
+
+    return new Intl.DateTimeFormat("en-US", {
+      hour: "numeric",
+      minute: "2-digit",
+      hour12: true,
+    }).format(new Date(startTime));
+  };
+  const isLiveMatch = (startTime) => {
+    if (!startTime) return false;
+
+    const matchStart = new Date(startTime);
     const now = new Date();
-    const today = new Date();
-
-    const isToday =
-      matchStart.getFullYear() === today.getFullYear() &&
-      matchStart.getMonth() === today.getMonth() &&
-      matchStart.getDate() === today.getDate();
-
-    if (!isToday) return false;
 
     const endTime = new Date(
       matchStart.getTime() + 4 * 60 * 60 * 1000
@@ -57,6 +60,7 @@ export default function Motorpage() {
 
     return now >= matchStart && now <= endTime;
   };
+
   const filteredMatches = data
     .filter((post) =>
       ["motorsports", "f1", "formula 1", "nascar", "indycar", "rally"].some(
@@ -159,7 +163,9 @@ export default function Motorpage() {
                       </div>
                       <h4 className="match-title">{post.title}</h4>
                       <div className="match-info-row">
-                        <span className="left-time">{post.time}</span>
+                        <span className="left-time">
+                          {getLocalMatchTime(post.startTime)}
+                        </span>
                         <span className="right-league">{post.desc}</span>
                       </div>
                     </div>

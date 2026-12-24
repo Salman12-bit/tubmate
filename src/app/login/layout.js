@@ -4,10 +4,10 @@ export const metadata = {
     openGraph: {
         title: "Buffstreamz Login",
         description: "Login to access Buffstreamz and start following live sports and streams.",
-        url: "https://Buffstreamz.cyou/login", 
+        url: "https://buffstreamz.pro/login", 
         images: [
             {
-                url: "https://Buffstreamz.cyou/images/favicon.webp", 
+                url: "https://buffstreamz.pro/images/favicon.webp", 
                 width: 1200,
                 height: 630,
                 alt: "Login to Buffstreamz to follow live sports and streams",

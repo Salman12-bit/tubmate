@@ -8,10 +8,10 @@ export const metadata = {
         title: "Buffstreamz.cyou Tennis Matches - Live & Upcoming",
         description:
             "Watch all Tennis matches live and upcoming on Buffstreamz. Stream games in HD with schedule updates and advanced filtering for your favorite players.",
-        url: "https://buffstreamz.cyou/tennis",
+        url: "https://buffstreamz.pro/tennis",
         images: [
             {
-                url: "https://buffstreamz.cyou/images/Tennis.webp",
+                url: "https://buffstreamz.pro/images/Tennis.webp",
                 width: 1200,
                 height: 630,
                 alt: "Watch Tennis matches live and upcoming on Buffstreamz in HD",
@@ -19,7 +19,7 @@ export const metadata = {
         ],
     },
     alternates: {
-        canonical: "https://buffstreamz.cyou/tennis",
+        canonical: "https://buffstreamz.pro/tennis",
     },
 };
 
@@ -28,7 +28,7 @@ export default function Layout({ children }) {
         "@context": "https://schema.org",
         "@type": "CollectionPage",
         "name": "Tennis Live Streams on Buffstreamz",
-        "url": "https://buffstreamz.cyou/tennis",
+        "url": "https://buffstreamz.pro/tennis",
         "description":
             "Tennis streaming page showing live and upcoming matches on Buffstreamz.",
         "about": {
@@ -40,7 +40,7 @@ export default function Layout({ children }) {
             "name": "Buffstreamz",
             "logo": {
                 "@type": "ImageObject",
-                "url": "https://buffstreamz.cyou/images/Tennis.webp",
+                "url": "https://buffstreamz.pro/images/Tennis.webp",
                 "width": 500,
                 "height": 500
             }

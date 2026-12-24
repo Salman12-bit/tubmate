@@ -8,10 +8,10 @@ export const metadata = {
         title: "Buffstreamz.cyou Billiards Matches - Live & Upcoming",
         description:
             "Watch all Billiards matches live and upcoming on Buffstreamz. Stream games in HD with advanced filtering for your favorite players.",
-        url: "https://buffstreamz.cyou/billiars",
+        url: "https://buffstreamz.pro/billiars",
         images: [
             {
-                url: "https://buffstreamz.cyou/images/Billiards.webp",
+                url: "https://buffstreamz.pro/images/Billiards.webp",
                 width: 1200,
                 height: 630,
                 alt: "Watch Billiards matches live on Buffstreamz in HD",
@@ -19,7 +19,7 @@ export const metadata = {
         ],
     },
     alternates: {
-        canonical: "https://buffstreamz.cyou/billiars",
+        canonical: "https://buffstreamz.pro/billiars",
     },
 };
 
@@ -28,7 +28,7 @@ export default function Layout({ children }) {
         "@context": "https://schema.org",
         "@type": "CollectionPage",
         "name": "Billiards Live Streams on Buffstreamz",
-        "url": "https://buffstreamz.cyou/billiars",
+        "url": "https://buffstreamz.pro/billiars",
         "description":
             "Billiards streaming page showing live and upcoming matches on Buffstreamz.",
         "about": {
@@ -40,7 +40,7 @@ export default function Layout({ children }) {
             "name": "Buffstreamz",
             "logo": {
                 "@type": "ImageObject",
-                "url": "https://buffstreamz.cyou/images/Billiards.webp",
+                "url": "https://buffstreamz.pro/images/Billiards.webp",
                 "width": 500,
                 "height": 500
             }

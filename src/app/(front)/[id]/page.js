@@ -22,7 +22,7 @@ export async function generateMetadata({ params }) {
         follow: false,
       },
       alternates: {
-        canonical: "https://buffstreamz.cyou/404",
+        canonical: "https://buffstreamz.pro/404",
       },
     };
   }
@@ -41,7 +41,7 @@ export async function generateMetadata({ params }) {
       title: post.title,
       description:
         "Watch live sports streams in HD quality. Enjoy fast, secure, and free live match streaming with real-time updates on BuffStreamz.",
-      url: `https://buffstreamz.cyou/${params.id}`,
+      url: `https://buffstreamz.pro/${params.id}`,
       images: [
         {
           url: post.image || "/default.webp",
@@ -53,7 +53,7 @@ export async function generateMetadata({ params }) {
     },
 
     alternates: {
-      canonical: `https://buffstreamz.cyou/${params.id}`,
+      canonical: `https://buffstreamz.pro/${params.id}`,
     },
   };
 }

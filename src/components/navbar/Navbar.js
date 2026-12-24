@@ -28,9 +28,9 @@ const Navbar = () => {
   const logout = async () => {
     localStorage.removeItem("key");
     await signOut({
-      callbackUrl: "https://buffstreamz.cyou/login",
+      callbackUrl: "https://buffstreamz.pro/login",
     });
-    window.location.href = "https://buffstreamz.cyou/login";
+    window.location.href = "https://buffstreamz.pro/login";
   };
 
   return (

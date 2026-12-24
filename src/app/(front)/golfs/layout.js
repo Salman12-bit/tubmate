@@ -8,10 +8,10 @@ export const metadata = {
     title: "Buffstreamz.cyou Golf Matches - Live & Upcoming",
     description:
       "Watch all Golf matches live and upcoming on Buffstreamz. Stream games in HD with schedule updates and advanced filtering for your favorite players.",
-    url: "https://buffstreamz.cyou/golfs",
+    url: "https://buffstreamz.pro/golfs",
     images: [
       {
-        url: "https://buffstreamz.cyou/images/Golf.webp", 
+        url: "https://buffstreamz.pro/images/Golf.webp", 
         width: 1200,
         height: 630,
         alt: "Watch Golf matches live and upcoming on Buffstreamz in HD",
@@ -19,7 +19,7 @@ export const metadata = {
     ],
   },
   alternates: {
-    canonical: "https://buffstreamz.cyou/golfs",
+    canonical: "https://buffstreamz.pro/golfs",
   },
 };
 
@@ -28,7 +28,7 @@ export default function Layout({ children }) {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
     "name": "Golf Live Streams on Buffstreamz",
-    "url": "https://buffstreamz.cyou/golfs",
+    "url": "https://buffstreamz.pro/golfs",
     "description":
       "Golf streaming page showing live and upcoming matches on Buffstreamz.",
     "about": {
@@ -40,7 +40,7 @@ export default function Layout({ children }) {
       "name": "Buffstreamz",
       "logo": {
         "@type": "ImageObject",
-        "url": "https://buffstreamz.cyou/images/Golf.webp",
+        "url": "https://buffstreamz.pro/images/Golf.webp",
         "width": 500,
         "height": 500
       }

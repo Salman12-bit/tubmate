@@ -4,10 +4,10 @@ export const metadata = {
     openGraph: {
         title: "Buffstreamz Dashboard",
         description: "Explore your Buffstreamz dashboard to manage live streams, view match updates, and personalize your sports tracking.",
-        url: "https://buffstreamz.cyou/dashboard",
+        url: "https://buffstreamz.pro/dashboard",
         images: [
             {
-                url: "https://buffstreamz.cyou/images/favicon.webp", 
+                url: "https://buffstreamz.pro/images/favicon.webp", 
                 width: 1200,
                 height: 630,
                 alt: "View your personalized Buffstreamz dashboard to track live sports and matches",

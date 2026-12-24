@@ -22,7 +22,7 @@ export default function PostPage() {
       const baseUrl =
         typeof window !== "undefined" && window.location.origin
           ? window.location.origin
-          : process.env.LIVE_LINK ?? "https://buffstreamz.cyou";
+          : process.env.LIVE_LINK ?? "https://buffstreamz.pro";
 
       const res = await fetch(`${baseUrl}/api/posts/${id}`, {
         cache: "no-store",

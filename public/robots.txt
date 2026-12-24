@@ -8,6 +8,6 @@ Disallow: /dashboard
 Disallow: /api/
 Disallow: /_next/
 
-Sitemap: https://buffstreamz.cyou/sitemap.xml
+Sitemap: https://buffstreamz.pro/sitemap.xml
 
 

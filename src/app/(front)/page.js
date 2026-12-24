@@ -27,7 +27,6 @@ export default function Home() {
   ];
 
   const [viewCounts, setViewCounts] = useState({});
-  const [currentTime, setCurrentTime] = useState(new Date());
 
 
   useEffect(() => {
@@ -86,86 +85,8 @@ export default function Home() {
     return () => window.removeEventListener("beforeunload", handleUnload);
   }, []);
 
-
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setCurrentTime(new Date());
-    }, 1000);
-
-    return () => clearInterval(interval);
-  }, []);
-
-  const formatGlobalTime = (date) => {
-    const pk = date.toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: true, timeZone: "Asia/Karachi" });
-    const et = date.toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: true, timeZone: "America/New_York" });
-    const gmt = date.toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: true, timeZone: "GMT" });
-    return `PK ${pk} | USA ${et} | 🌐 ${gmt}`;
-  };
-
   return (
     <div className="home">
-
-
-      <div className="global-watch-corner">
-        ⏰ {formatGlobalTime(currentTime)} PKT
-      </div>
-      <section className="related-sites">
-        <div className="related-inner">
-
-          <div className="related-heading">
-            <span className="related-label">EXPLORE MORE</span>
-            <h2>Our Related Websites</h2>
-            <p>
-              Explore our other websites for more streaming options
-              and useful online tools.
-            </p>
-          </div>
-
-          <div className="related-grid">
-
-            <a
-              href="https://buffstreamshub.com/"
-              className="related-card"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <div className="related-icon">📺</div>
-              <div className="related-info">
-                <h3>Alternative Streaming Website</h3>
-                <p>
-                  Explore our other sports streaming website
-                  and discover more sports content.
-                </p>
-                <span className="related-link">
-                  Visit Website <span aria-hidden="true">↗</span>
-                </span>
-              </div>
-            </a>
-
-            <a
-              href="https://salaryincreasecalculator.tech/"
-              className="related-card"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <div className="related-icon">🧮</div>
-              <div className="related-info">
-                <h3>Salary Increase Calculator</h3>
-                <p>
-                  Calculate your salary increase and estimate
-                  your new salary in just a few steps.
-                </p>
-                <span className="related-link">
-                  Try Calculator <span aria-hidden="true">↗</span>
-                </span>
-              </div>
-            </a>
-
-          </div>
-
-        </div>
-      </section>
-
       <section className="categories">
         <div className="category-grid">
           {sports.map(sport => (
@@ -336,7 +257,62 @@ export default function Home() {
           </p>
         </div>
       </section>
+      <section className="related-sites">
+        <div className="related-inner">
 
+          <div className="related-heading">
+            <span className="related-label">EXPLORE MORE</span>
+            <h2>Our Related Websites</h2>
+            <p>
+              Explore our other websites for more streaming options
+              and useful online tools.
+            </p>
+          </div>
+
+          <div className="related-grid">
+
+            <a
+              href="https://buffstreamshub.com/"
+              className="related-card"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <div className="related-icon">📺</div>
+              <div className="related-info">
+                <h3>Alternative Streaming Website</h3>
+                <p>
+                  Explore our other sports streaming website
+                  and discover more sports content.
+                </p>
+                <span className="related-link">
+                  Visit Website <span aria-hidden="true">↗</span>
+                </span>
+              </div>
+            </a>
+
+            <a
+              href="https://salaryincreasecalculator.tech/"
+              className="related-card"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <div className="related-icon">🧮</div>
+              <div className="related-info">
+                <h3>Salary Increase Calculator</h3>
+                <p>
+                  Calculate your salary increase and estimate
+                  your new salary in just a few steps.
+                </p>
+                <span className="related-link">
+                  Try Calculator <span aria-hidden="true">↗</span>
+                </span>
+              </div>
+            </a>
+
+          </div>
+
+        </div>
+      </section>
     </div>
   );
 }
