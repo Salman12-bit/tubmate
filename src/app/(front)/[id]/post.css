@@ -3,16 +3,18 @@
   justify-content: center;
   padding: 40px 20px;
   background-color: #0F172A;
+  min-height: 100vh;
 }
 
 .post-card {
   width: 100%;
-  max-width: 800px;
+  max-width: 1100px;
   background-color: #0F172A;
   padding: 25px;
   border-radius: 14px;
   border: 1px solid #3b3b3b;
   margin-top: 100px;
+  box-sizing: border-box;
 }
 
 .card-glow {
@@ -113,7 +115,6 @@
   border: none;
 }
 
-/* ====== New Edit Mode Styles ====== */
 
 .edit-wrapper {
   margin-top: 15px;
