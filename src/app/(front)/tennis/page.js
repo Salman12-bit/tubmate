@@ -1,3 +1,4 @@
+
 "use client";
 
 import "./tennis.css";
@@ -16,6 +17,7 @@ export default function Tennispage() {
     try {
       const res = await fetch("/api/posts", { cache: "no-store" });
       if (!res.ok) throw new Error("Failed to fetch posts");
+
       const json = await res.json();
       setData(json);
       setErr(false);
@@ -31,6 +33,7 @@ export default function Tennispage() {
 
   const handleDelete = async (id) => {
     if (session?.user?.role !== "admin") return;
+
     try {
       await fetch(`/api/posts/${id}`, { method: "DELETE" });
       getData();
@@ -38,62 +41,107 @@ export default function Tennispage() {
       console.log(err);
     }
   };
+
+  // CHANGE: startTime se browser ki local timezone ke mutabiq match time.
   const getLocalMatchTime = (startTime) => {
     if (!startTime) return "";
+
+    const date = new Date(startTime);
+
+    if (isNaN(date.getTime())) return "";
 
     return new Intl.DateTimeFormat("en-US", {
       hour: "numeric",
       minute: "2-digit",
       hour12: true,
-    }).format(new Date(startTime));
+    }).format(date);
   };
+
+  // CHANGE: startTime se local calendar date key.
+  // Is se date grouping har viewer ki local timezone ke mutabiq hogi.
+  const getLocalDateKey = (startTime) => {
+    if (!startTime) return "";
+
+    const date = new Date(startTime);
+
+    if (isNaN(date.getTime())) return "";
+
+    const parts = new Intl.DateTimeFormat("en-US", {
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+    }).formatToParts(date);
+
+    const getPart = (type) =>
+      parts.find((part) => part.type === type)?.value;
+
+    return `${getPart("year")}-${getPart("month")}-${getPart("day")}`;
+  };
+
+  // CHANGE: LIVE status bhi sirf startTime se calculate hoga.
   const isLiveMatch = (startTime) => {
     if (!startTime) return false;
 
-    const matchStart = new Date(startTime);
-    const now = new Date();
+    const matchStart = new Date(startTime).getTime();
 
-    const endTime = new Date(
-      matchStart.getTime() + 4 * 60 * 60 * 1000
-    );
+    if (isNaN(matchStart)) return false;
+
+    const now = Date.now();
+    const endTime = matchStart + 4 * 60 * 60 * 1000;
 
     return now >= matchStart && now <= endTime;
   };
 
   const filteredMatches = data
     .filter((post) =>
-      ["tennis", "atp", "wta", "grand slam", "roland garros", "wimbledon",].some(
+      [
+        "tennis",
+        "atp",
+        "wta",
+        "grand slam",
+        "roland garros",
+        "wimbledon",
+      ].some(
         (word) =>
           post.desc?.toLowerCase().includes(word) ||
           post.title?.toLowerCase().includes(word)
       )
     )
+
+    // CHANGE: AM/PM filter post.time ki bajaye startTime se.
     .filter((post) => {
       if (!timeFilter) return true;
-      const isAM = post.time.toUpperCase().includes("AM");
-      const isPM = post.time.toUpperCase().includes("PM");
-      return (timeFilter === "AM" && isAM) || (timeFilter === "PM" && isPM);
-    })
-    .sort((a, b) => {
-      const aLive = isLiveMatch(a.matchDate, a.time);
-      const bLive = isLiveMatch(b.matchDate, b.time);
 
+      const localTime = getLocalMatchTime(post.startTime).toUpperCase();
+
+      return localTime.includes(timeFilter);
+    })
+
+    // CHANGE: LIVE matches first, phir actual timestamp ke mutabiq sorting.
+    .sort((a, b) => {
+      const aLive = isLiveMatch(a.startTime);
+      const bLive = isLiveMatch(b.startTime);
 
       if (aLive && !bLive) return -1;
       if (!aLive && bLive) return 1;
 
+      const dateA = new Date(a.startTime).getTime();
+      const dateB = new Date(b.startTime).getTime();
 
-      const dateA = new Date(`${a.matchDate} ${a.time}`);
-      const dateB = new Date(`${b.matchDate} ${b.time}`);
       return dateA - dateB;
     });
 
-
+  // CHANGE: Matches ko startTime ki local date ke mutabiq group karna.
   const groupByDate = (posts) => {
     return posts.reduce((groups, post) => {
-      const dateKey = new Date(post.matchDate).toDateString();
+      const dateKey = getLocalDateKey(post.startTime);
+
+      if (!dateKey) return groups;
+
       if (!groups[dateKey]) groups[dateKey] = [];
+
       groups[dateKey].push(post);
+
       return groups;
     }, {});
   };
@@ -102,17 +150,15 @@ export default function Tennispage() {
 
   if (err) return <p>Error loading matches.</p>;
 
+  // CHANGE: YYYY-MM-DD keys chronological order mein sort hongi.
+  const sortedDates = Object.keys(grouped).sort();
 
-  const sortedDates = Object.keys(grouped).sort((a, b) => {
-    return new Date(a) - new Date(b);
-  });
-
-
-  const today = new Date().toDateString();
+  // CHANGE: Aaj ki date bhi local timezone se calculate hogi.
+  const today = getLocalDateKey(new Date());
 
   const finalDates = [
     today,
-    ...sortedDates.filter((d) => d !== today)
+    ...sortedDates.filter((d) => d !== today),
   ];
 
   return (
@@ -136,9 +182,18 @@ export default function Tennispage() {
       {finalDates.map((date) => {
         if (!grouped[date]) return null;
 
-        const d = new Date(date);
-        const dayName = d.toLocaleDateString("en-US", { weekday: "short" }).toUpperCase();
-        const month = d.toLocaleDateString("en-US", { month: "short" }).toUpperCase();
+        // CHANGE: Date heading local calendar date se generate hogi.
+        // Noon use karne se date parsing ke edge cases avoid hote hain.
+        const d = new Date(`${date}T12:00:00`);
+
+        const dayName = d
+          .toLocaleDateString("en-US", { weekday: "short" })
+          .toUpperCase();
+
+        const month = d
+          .toLocaleDateString("en-US", { month: "short" })
+          .toUpperCase();
+
         const dayNum = d.getDate();
 
         return (
@@ -152,26 +207,40 @@ export default function Tennispage() {
                 <div className="card-wrapper" key={post._id}>
                   <Link href={`/${post._id}`}>
                     <div className="match-card">
-                      {isLiveMatch(post.matchDate, post.time) && (
+                      {/* CHANGE: LIVE badge startTime se check hoga. */}
+                      {isLiveMatch(post.startTime) && (
                         <div className="live-badge">LIVE</div>
                       )}
-                      <div className="match-date">{month} {dayNum}</div>
+
+                      <div className="match-date">
+                        {month} {dayNum}
+                      </div>
+
                       <div className="match-star">★</div>
+
                       <div className="match-flags image-bg">
                         <img src={post.file} alt={post.title} />
                       </div>
+
                       <h4 className="match-title">{post.title}</h4>
+
                       <div className="match-info-row">
                         <span className="left-time">
                           {getLocalMatchTime(post.startTime)}
                         </span>
-                        <span className="right-league">{post.desc}</span>
+
+                        <span className="right-league">
+                          {post.desc}
+                        </span>
                       </div>
                     </div>
                   </Link>
 
                   {session?.user?.role === "admin" && (
-                    <button className="delete-btn" onClick={() => handleDelete(post._id)}>
+                    <button
+                      className="delete-btn"
+                      onClick={() => handleDelete(post._id)}
+                    >
                       Delete
                     </button>
                   )}
