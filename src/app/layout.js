@@ -11,14 +11,11 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en">
       <head>
-
+        <meta name="google-site-verification" content="wJYKA9Az6tcOhC_jbyqIYEQA0bLbrBNxWhPBY4rpE_E" />
         <link rel="icon" type="image/png" href="/favicon.webp" />
-
-        {/* <script data-cfasync="false" src="//d2f5h9m0jmnhjh.cloudfront.net/?jmhfd=1244638"></script> */}
       </head>
 
       <body className={inter.className}>
-
         <AuthProvider>
           <div className="container">
             <Navbar />
